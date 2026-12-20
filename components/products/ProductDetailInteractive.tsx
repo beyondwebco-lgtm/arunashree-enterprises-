@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { Expand, FileText, MessageCircle, X } from "lucide-react";
 import type { Product } from "@/data/products";
 import { buildQuickProductWhatsAppUrl } from "@/lib/whatsapp";
@@ -16,11 +17,16 @@ export function ProductDetailGallery({ product }: ProductDetailInteractiveProps)
 
   useEffect(() => {
     if (!lightboxOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLightboxOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [lightboxOpen]);
 
   return (
@@ -38,45 +44,55 @@ export function ProductDetailGallery({ product }: ProductDetailInteractiveProps)
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
-          <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-full bg-forest-dark/80 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-xs transition group-hover:bg-forest-dark">
+          <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-forest-dark/85 px-3 py-1.5 text-[0.7rem] font-semibold text-white backdrop-blur-xs transition group-hover:bg-forest-dark sm:right-4 sm:bottom-4 sm:px-3.5 sm:py-2 sm:text-xs">
             <Expand className="h-3.5 w-3.5" />
-            Click to Zoom
+            Tap to Zoom
           </span>
         </button>
       </div>
 
-      {lightboxOpen && (
-        <div
-          className="fixed inset-0 z-[95] flex items-center justify-center bg-forest-dark/90 p-4 backdrop-blur-xs"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${product.name} enlarged view`}
-          onClick={() => setLightboxOpen(false)}
-        >
-          <button
-            type="button"
+      <AnimatePresence>
+        {lightboxOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[95] flex items-center justify-center bg-forest-dark/92 p-3 backdrop-blur-xs sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${product.name} enlarged view`}
             onClick={() => setLightboxOpen(false)}
-            aria-label="Close image zoom"
-            className="absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25"
           >
-            <X className="h-6 w-6" />
-          </button>
-          <div
-            className="relative h-[72vh] w-full max-w-4xl overflow-hidden rounded-2xl bg-beige"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Image
-              src={product.image}
-              alt={product.imageAlt}
-              fill
-              sizes="100vw"
-              className="object-contain"
-            />
-          </div>
-        </div>
-      )}
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(false)}
+              aria-label="Close image zoom"
+              className="absolute top-3 right-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 sm:top-5 sm:right-5"
+            >
+              <X className="h-6 w-6" />
+            </button>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="relative h-[64dvh] w-full max-w-4xl overflow-hidden rounded-2xl bg-beige sm:h-[76dvh]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Image
+                src={product.image}
+                alt={product.imageAlt}
+                fill
+                sizes="100vw"
+                className="object-contain"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
@@ -91,8 +107,8 @@ export function ProductEnquiryControls({ product }: ProductDetailInteractiveProp
   );
 
   return (
-    <div className="mt-6 rounded-2xl border border-border-warm bg-beige-soft p-5">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
+    <div className="mt-6 rounded-2xl border border-border-warm bg-beige-soft p-4 sm:p-5">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-4">
         <div className="flex-1">
           <label
             htmlFor="detail-quantity"
@@ -106,7 +122,7 @@ export function ProductEnquiryControls({ product }: ProductDetailInteractiveProp
             value={quantity}
             onChange={(e) => setQuantity(e.target.value)}
             placeholder="e.g., 500 pieces, 2,000 pieces"
-            className="mt-1.5 w-full rounded-xl border border-border-warm bg-white px-4 py-2.5 text-sm text-ink transition focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/15"
+            className="mt-1.5 min-h-[44px] w-full rounded-xl border border-border-warm bg-white px-4 py-2.5 text-base text-ink transition focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/15 sm:text-sm"
           />
         </div>
         <p className="text-xs text-ink-muted sm:pb-3">
@@ -114,25 +130,25 @@ export function ProductEnquiryControls({ product }: ProductDetailInteractiveProp
         </p>
       </div>
 
-      <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+      <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:gap-3">
         <a
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-white transition hover:bg-forest-dark"
+          className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-white transition hover:bg-forest-dark active:scale-[0.98]"
         >
-          <MessageCircle className="h-4 w-4" />
+          <MessageCircle className="h-4 w-4 shrink-0" />
           WhatsApp Enquiry
         </a>
         <Link
           href={`/contact?product=${encodeURIComponent(product.slug)}&qty=${encodeURIComponent(quantity)}#quote-form`}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-forest/30 bg-white px-6 py-3 text-sm font-semibold text-forest transition hover:border-forest hover:bg-beige"
+          className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full border border-forest/30 bg-white px-6 py-3 text-sm font-semibold text-forest transition hover:border-forest hover:bg-beige active:scale-[0.98]"
         >
-          <FileText className="h-4 w-4" />
+          <FileText className="h-4 w-4 shrink-0" />
           Request Quotation
         </Link>
       </div>
-      <p className="mt-3 text-[0.7rem] text-ink-muted">
+      <p className="mt-3 text-[0.72rem] leading-relaxed text-ink-muted">
         Clicking WhatsApp Enquiry opens WhatsApp with {product.name} ({product.sizeLabel}) and your entered quantity pre-filled.
       </p>
     </div>

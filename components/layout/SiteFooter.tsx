@@ -9,8 +9,8 @@ const CURRENT_YEAR = new Date().getFullYear();
 export function SiteFooter() {
   return (
     <footer className="forest-texture-bg border-t border-white/10 text-beige">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 pt-12 pb-28 sm:px-6 sm:py-16 lg:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Logo & About */}
           <div className="space-y-4">
             <Link href="/" aria-label={`${COMPANY.name} home`} className="inline-block">

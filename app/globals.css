@@ -24,6 +24,9 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 7.5rem;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -46,6 +49,8 @@ body {
   font-family: var(--font-sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
 }
 
 h1,
@@ -54,6 +59,26 @@ h3,
 h4,
 .font-display {
   font-family: var(--font-serif);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+/* Prevent horizontal jitter on ultra-narrow viewports */
+img,
+svg,
+iframe {
+  max-width: 100%;
 }
 
 /* Subtle natural palm-leaf ribbed paper surface */

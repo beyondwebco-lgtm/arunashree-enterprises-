@@ -58,21 +58,21 @@ export function ProductCard({ product }: ProductCardProps) {
           Pricing available on enquiry. Biodegradable, sturdy, heat &amp; water resistant.
         </p>
 
-        <div className="mt-5 grid grid-cols-2 gap-2.5 pt-4 border-t border-border-warm/80">
+        <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-border-warm/80 pt-4 min-[380px]:grid-cols-2">
           <Link
             href={`/products/${product.slug}`}
-            className="inline-flex items-center justify-center gap-1 rounded-full border border-forest/25 bg-white px-3.5 py-2.5 text-xs font-semibold text-forest transition hover:border-forest hover:bg-beige"
+            className="inline-flex min-h-[42px] items-center justify-center gap-1 whitespace-nowrap rounded-full border border-forest/25 bg-white px-3.5 py-2.5 text-xs font-semibold text-forest transition hover:border-forest hover:bg-beige active:scale-[0.98]"
           >
             View Details
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
           </Link>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-forest px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-forest-dark"
+            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-forest px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-forest-dark active:scale-[0.98]"
           >
-            <MessageCircle className="h-3.5 w-3.5" />
+            <MessageCircle className="h-3.5 w-3.5 shrink-0" />
             Enquire Now
           </a>
         </div>

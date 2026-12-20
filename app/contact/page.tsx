@@ -203,7 +203,7 @@ export default function ContactPage() {
             <iframe
               title="ArunaShree Enterprises location map — Thirumudivakkam, Chennai"
               src={COMPANY.googleMapsEmbedUrl}
-              className="h-[360px] w-full border-0 sm:h-[420px]"
+              className="h-[280px] w-full border-0 sm:h-[360px] lg:h-[420px]"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen

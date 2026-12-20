@@ -91,7 +91,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 3: ABOUT COMPANY */}
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
           <Reveal className="lg:col-span-6">
             <div className="relative">
@@ -104,7 +104,7 @@ export default function HomePage() {
                   className="object-cover"
                 />
               </div>
-              <div className="absolute -bottom-5 left-5 right-5 rounded-2xl border border-border-warm bg-white/95 p-4 shadow-soft backdrop-blur-xs sm:right-auto sm:left-6 sm:max-w-xs">
+              <div className="mt-4 rounded-2xl border border-border-warm bg-white/95 p-4 shadow-soft backdrop-blur-xs sm:absolute sm:-bottom-5 sm:left-6 sm:mt-0 sm:max-w-xs">
                 <p className="text-[0.68rem] font-semibold tracking-[0.2em] text-earth uppercase">
                   Chennai &bull; Tamil Nadu
                 </p>
@@ -160,7 +160,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 4: PRODUCT CATEGORIES */}
-      <section className="leaf-texture-bg py-20 lg:py-28">
+      <section className="leaf-texture-bg py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Our Collections"
@@ -212,7 +212,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 5: FEATURED PRODUCTS (ALL 7) */}
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
@@ -241,7 +241,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 6: WHY CHOOSE US */}
-      <section className="leaf-texture-bg border-y border-border-warm py-20 lg:py-28">
+      <section className="leaf-texture-bg border-y border-border-warm py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Why ArunaShree Enterprises"
@@ -273,7 +273,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 7: MANUFACTURING PROCESS */}
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Overview of the Process"
@@ -329,7 +329,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 8: INDUSTRIES WE SERVE */}
-      <section className="bg-beige-soft py-20 lg:py-28">
+      <section className="bg-beige-soft py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Business Segments"
@@ -368,7 +368,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 9: SUSTAINABILITY */}
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
           <Reveal className="lg:col-span-6">
             <p className="text-xs font-semibold tracking-[0.22em] text-earth uppercase">
@@ -432,7 +432,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 10: BULK ORDER CTA */}
-      <section className="forest-texture-bg relative overflow-hidden py-20 text-white lg:py-24">
+      <section className="forest-texture-bg relative overflow-hidden py-14 text-white sm:py-20 lg:py-24">
         <div
           className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-leaf/20 blur-3xl"
           aria-hidden="true"
@@ -470,7 +470,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 11: FAQ */}
-      <section className="leaf-texture-bg py-20 lg:py-28">
+      <section className="leaf-texture-bg py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Frequently Asked Questions"

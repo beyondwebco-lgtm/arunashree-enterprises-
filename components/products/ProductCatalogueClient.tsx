@@ -83,7 +83,7 @@ export function ProductCatalogueClient({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by size, plate, bowl, or use..."
               aria-label="Search products"
-              className="w-full rounded-full border border-border-warm bg-white py-2.5 pr-4 pl-10 text-sm text-ink placeholder:text-ink-muted/70 transition focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/15"
+              className="min-h-[44px] w-full rounded-full border border-border-warm bg-white py-2.5 pr-4 pl-10 text-base text-ink placeholder:text-ink-muted/70 transition focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/15 sm:text-sm"
             />
           </div>
 
@@ -136,7 +136,7 @@ export function ProductCatalogueClient({
                 id="size-filter"
                 value={size}
                 onChange={(e) => setSize(e.target.value)}
-                className="rounded-full border border-border-warm bg-white px-4 py-2 text-xs font-semibold text-forest-dark transition focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/15 sm:text-sm"
+                className="min-h-[40px] rounded-full border border-border-warm bg-white px-4 py-2 text-sm font-semibold text-forest-dark transition focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/15 sm:text-sm"
               >
                 <option value="all">
                   All Sizes ({(category === "all" ? ALL_SIZES : availableSizes).length})

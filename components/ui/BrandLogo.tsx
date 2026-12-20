@@ -16,7 +16,7 @@ export function BrandLogo({ tone = "dark", className }: BrandLogoProps) {
         viewBox="0 0 48 48"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="h-9 w-9 shrink-0 sm:h-10 sm:w-10"
+        className="h-8 w-8 shrink-0 sm:h-10 sm:w-10"
         aria-hidden="true"
       >
         <circle
@@ -51,7 +51,7 @@ export function BrandLogo({ tone = "dark", className }: BrandLogoProps) {
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-display text-lg font-semibold tracking-tight sm:text-[1.2rem]",
+            "font-display text-[1.05rem] font-semibold tracking-tight sm:text-[1.2rem]",
             isLight ? "text-white" : "text-forest-dark"
           )}
         >

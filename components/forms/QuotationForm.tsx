@@ -128,7 +128,7 @@ function QuotationFormInner({
   };
 
   const inputBase =
-    "mt-1.5 w-full rounded-xl border bg-white px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 transition focus:outline-none focus:ring-2";
+    "mt-1.5 min-h-[46px] w-full rounded-xl border bg-white px-4 py-2.5 text-base text-ink placeholder:text-ink-muted/60 transition focus:outline-none focus:ring-2 sm:text-sm";
   const inputOk = "border-border-warm focus:border-forest focus:ring-forest/15";
   const inputErr = "border-red-500 focus:border-red-600 focus:ring-red-200";
 
@@ -197,6 +197,7 @@ function QuotationFormInner({
             <input
               id="q-phone"
               type="tel"
+              inputMode="tel"
               autoComplete="tel"
               value={form.phone}
               onChange={(e) => handleChange("phone", e.target.value)}
@@ -218,6 +219,7 @@ function QuotationFormInner({
             <input
               id="q-email"
               type="email"
+              inputMode="email"
               autoComplete="email"
               value={form.email}
               onChange={(e) => handleChange("email", e.target.value)}
