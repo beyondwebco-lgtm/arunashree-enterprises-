@@ -41,6 +41,24 @@ Running `npm run build` outputs the fully static website to the `out/` directory
 - Build command: `npm run build`
 - Build output directory: `out`
 
+## Google Search Console & Sitemap Setup
+
+This website automatically generates:
+- `out/sitemap.xml` (from `app/sitemap.ts`) — includes all pages, all 7 product detail URLs, and product/editorial image entries
+- `out/robots.txt` (from `app/robots.ts`) — points crawlers to `/sitemap.xml`
+- `/sitemap` (from `app/sitemap/page.tsx`) — human-readable HTML sitemap linked in the footer
+
+To verify and submit your site in **Google Search Console**:
+
+1. Open [Google Search Console](https://search.google.com/search-console) and add your live property (e.g., `https://www.arunashreeenterprises.com`).
+2. Select the **HTML tag** verification method and copy the `content="..."` token.
+3. Either set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=<your-token>` in your Vercel / Cloudflare Pages environment variables, **or** paste it into `GOOGLE_SITE_VERIFICATION` in `data/company.ts`. (Alternatively, place Google's `google<id>.html` file inside `public/`.)
+4. Redeploy so `<meta name="google-site-verification" content="..." />` is emitted on every page, then click **Verify**.
+5. In Search Console → **Sitemaps**, submit: `sitemap.xml`
+6. Optionally use **URL Inspection** on `/` and `/products` to request initial indexing.
+
+> Note: Set `NEXT_PUBLIC_SITE_URL` (or update `SITE_URL` in `data/company.ts`) to your final custom domain before submitting so canonical links, Open Graph tags, `sitemap.xml`, `robots.txt`, and JSON-LD schemas all use the exact live domain.
+
 ## Configuration Checklist Before Publishing
 
 1. **Production Domain**: Update `SITE_URL` in `data/company.ts` to the final live domain so canonical URLs, Open Graph tags, `sitemap.xml`, `robots.txt`, and JSON-LD schemas point to the live site.

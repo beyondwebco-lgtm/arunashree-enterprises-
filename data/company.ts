@@ -1,4 +1,14 @@
-export const SITE_URL = "https://www.arunashreeenterprises.com";
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
+  "https://www.arunashreeenterprises.com";
+
+/**
+ * Paste your Google Search Console HTML tag verification token below
+ * (or set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in Vercel / Cloudflare Pages).
+ * Leave empty until you obtain the token from Google Search Console.
+ */
+export const GOOGLE_SITE_VERIFICATION =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || "";
 
 export const COMPANY = {
   name: "ArunaShree Enterprises",

@@ -11,7 +11,11 @@ import {
   buildOrganizationSchema,
   DEFAULT_KEYWORDS,
 } from "@/lib/seo";
-import { COMPANY, SITE_URL } from "@/data/company";
+import {
+  COMPANY,
+  GOOGLE_SITE_VERIFICATION,
+  SITE_URL,
+} from "@/data/company";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -48,6 +52,13 @@ export const metadata: Metadata = {
     icon: "/images/logo/favicon.png",
     apple: "/images/logo/favicon.png",
   },
+  ...(GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({

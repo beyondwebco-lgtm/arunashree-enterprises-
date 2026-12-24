@@ -63,6 +63,7 @@ export function SiteFooter() {
                 { label: "Request a Quote", href: "/contact#quote-form" },
                 { label: "Privacy Policy", href: "/privacy-policy" },
                 { label: "Terms and Conditions", href: "/terms-and-conditions" },
+                { label: "Sitemap", href: "/sitemap" },
               ].map((item) => (
                 <li key={item.href}>
                   <Link
