@@ -73,7 +73,7 @@ export function buildOrganizationSchema() {
     "@type": "Organization",
     name: COMPANY.name,
     url: SITE_URL,
-    logo: `${SITE_URL}/images/logo/arunashree-logo.svg`,
+    logo: `${SITE_URL}/images/logo/arunashree-logo.png`,
     email: COMPANY.email,
     telephone: COMPANY.primaryPhone,
     foundingDate: "2026-02",

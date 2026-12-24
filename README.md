@@ -44,7 +44,7 @@ Running `npm run build` outputs the fully static website to the `out/` directory
 ## Configuration Checklist Before Publishing
 
 1. **Production Domain**: Update `SITE_URL` in `data/company.ts` to the final live domain so canonical URLs, Open Graph tags, `sitemap.xml`, `robots.txt`, and JSON-LD schemas point to the live site.
-2. **Official Logo & Product Photos from PDF**: Replace `public/images/logo/arunashree-logo.svg` (and update `BrandLogo.tsx`) with the original brand logo, and swap any generated product photography in `public/images/products/` with authentic product photographs extracted from the approved company PDF catalogue if desired.
+2. **Product Photos from PDF**: The official ArunaShree Enterprises logo is installed in `public/images/logo/` (`arunashree-logo.png`, `arunashree-logo-light.png`, `arunashree-mark.png`, and `favicon.png`). Optionally swap any generated product photography in `public/images/products/` with photographs extracted from the approved company PDF catalogue if desired.
 3. **Approved Brochure PDF**: Once the PDF catalogue is updated with the revised Thirumudivakkam, Chennai address, place it at `public/catalogue/arunashree-enterprises-catalogue.pdf` and set `COMPANY.catalogue.isPubliclyAvailable = true` in `data/company.ts`.
 4. **Google Maps Pin**: Verify the embedded map pin in `COMPANY.googleMapsEmbedUrl` (`data/company.ts`) points precisely to No. 7A, Perumal Nagar, Thiruneermalai Main Road, Vazhuthalambedu, Thirumudivakkam, Chennai – 600132.
 

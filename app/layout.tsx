@@ -45,7 +45,8 @@ export const metadata: Metadata = {
     address: true,
   },
   icons: {
-    icon: "/images/logo/arunashree-logo.svg",
+    icon: "/images/logo/favicon.png",
+    apple: "/images/logo/favicon.png",
   },
 };
 
